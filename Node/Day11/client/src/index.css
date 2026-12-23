@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope Variable", sans-serif;
+  --color-paper: #fdfdfb;
+  --color-ink: #152e2b;
+  --color-muted: #5e6d6b;
+  --color-line: #d8dfdc;
+  --color-field: #ffffff;
+  --color-accent: #086957;
+  --color-soft: #e6f3ed;
+  --color-warning: #b33120;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #101f20;
+  --color-ink: #f6f9f7;
+  --color-muted: #b1c2be;
+  --color-line: #3c514e;
+  --color-field: #192d2c;
+  --color-accent: #7cddbf;
+  --color-soft: #1c3c35;
+  --color-warning: #ffa395;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  button:not(:disabled), input[type="checkbox"] {
+    cursor: pointer;
+  }
+
+  a:focus-visible, button:focus-visible, input[type="checkbox"]:focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+
+  .lucide {
+    stroke-width: 1.8;
+  }
+}
